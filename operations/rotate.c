@@ -6,7 +6,7 @@
 /*   By: abait-br <abait-br@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 23:17:17 by abait-br          #+#    #+#             */
-/*   Updated: 2026/11/26 12:28:50 by abait-br         ###   ########.fr       */
+/*   Updated: 2026/12/01 18:12:07 by abait-br         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,8 @@ void	ra(t_stack *a)
 	if (!a || a->size < 2)
 		return ;
 	rotate_top(a);
-	write(1, "ra\n", 3);
+	if (a->stats->silent == 0)
+		write(1, "ra\n", 3);
 	count_op(a, OP_RA);
 }
 
@@ -36,18 +37,22 @@ void	rb(t_stack *b)
 	if (!b || b->size < 2)
 		return ;
 	rotate_top(b);
-	write(1, "rb\n", 3);
+	if (b->stats->silent == 0)
+		write(1, "rb\n", 3);
 	count_op(b, OP_RB);
 }
 
 void	rr(t_stack *a, t_stack *b)
 {
-	if ((!a || a->size < 2) && (!b || b->size < 2))
+	if (!a || !b)
+		return ;
+	if (a->size < 2 && b->size < 2)
 		return ;
 	if (a && a->size >= 2)
 		rotate_top(a);
 	if (b && b->size >= 2)
 		rotate_top(b);
-	write(1, "rr\n", 3);
+	if (a->stats->silent == 0)
+		write(1, "rr\n", 3);
 	count_op(a, OP_RR);
 }

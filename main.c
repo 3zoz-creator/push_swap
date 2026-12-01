@@ -6,7 +6,7 @@
 /*   By: abait-br <abait-br@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 03:03:15 by abait-br          #+#    #+#             */
-/*   Updated: 2026/11/28 16:58:03 by abait-br         ###   ########.fr       */
+/*   Updated: 2026/12/01 18:36:42 by abait-br         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,7 @@ int	main(int argc, char **argv)
 	t_stats	stats;
 	double	disorder;
 
+	stats.silent = 0;
 	init_stacks(&a, &b, &stats);
 	if (argc < 2)
 		return (0);
@@ -30,8 +31,8 @@ int	main(int argc, char **argv)
 		return (1);
 	}
 	disorder = compute_disorder(&a);
-	complex_sort(&a, &b);
-	print_bench(&stats, disorder, "complex");
+	simple_sort(&a, &b);
+	//print_bench(&stats, disorder, "complex");
 	free_stack(&a);
 	free_stack(&b);
 	return (0);

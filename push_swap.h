@@ -6,7 +6,7 @@
 /*   By: abait-br <abait-br@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 16:12:46 by abait-br          #+#    #+#             */
-/*   Updated: 2026/11/28 16:41:48 by abait-br         ###   ########.fr       */
+/*   Updated: 2026/12/01 18:07:53 by abait-br         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,6 +33,7 @@ typedef struct s_stats
 {
 	int				counts[11];
 	int				total;
+	int				silent;
 }					t_stats;
 
 typedef struct s_node
