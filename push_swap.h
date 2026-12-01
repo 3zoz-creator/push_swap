@@ -6,7 +6,7 @@
 /*   By: abait-br <abait-br@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 16:12:46 by abait-br          #+#    #+#             */
-/*   Updated: 2026/11/26 20:20:23 by abait-br         ###   ########.fr       */
+/*   Updated: 2026/11/28 16:41:48 by abait-br         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,7 +79,7 @@ int					is_sorted(t_stack *a);
 void				free_stack(t_stack *stack);
 void				ft_sort_int_tab(int *tab, int size);
 int					get_rank(int value, int *arr, int size);
-void				radix_sort(t_stack *a, t_stack *b);
+void				complex_sort(t_stack *a, t_stack *b);
 void				count_op(t_stack *stack, int op);
 void				ft_putchar_fd(char c, int fd);
 void				ft_putchar_fd(char c, int fd);

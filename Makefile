@@ -8,11 +8,12 @@ SRCS =  main.c operations/push.c stack_utils/stack_add.c \
 	parsing/ft_atoi.c operations/reverse_rotate.c operations/rotate.c \
 	stack_utils/stack_free.c parsing/parse_argc.c parsing/check_duplicates.c \
 	parsing/validate.c parsing/parse_argc_utils.c stack_utils/is_sorted.c \
-	algorithms/simple.c algorithms/complex_utils.c algorithms/complex.c \
-	operations/count_op.c benchmark/benchmark_utils/ft_putchar_fd.c \
+	sort_algorithms/simple.c sort_algorithms/complex_utils.c \
+	sort_algorithms/complex.c operations/count_op.c \
+	benchmark/benchmark_utils/ft_putchar_fd.c \
 	benchmark/benchmark_utils/ft_putstr_fd.c \
 	benchmark/benchmark_utils/ft_putnbr_fd.c benchmark/print_bench.c \
-	algorithms/disorder.c
+	sort_algorithms/disorder.c
 
 OBJS = $(SRCS:.c=.o)
 
@@ -33,4 +34,3 @@ fclean: clean
 re: fclean all
 
 .PHONY: all clean fclean re
-.SILENT:

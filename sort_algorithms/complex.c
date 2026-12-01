@@ -6,7 +6,7 @@
 /*   By: abait-br <abait-br@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 15:11:53 by abait-br          #+#    #+#             */
-/*   Updated: 2026/11/26 09:53:41 by abait-br         ###   ########.fr       */
+/*   Updated: 2026/11/28 16:41:13 by abait-br         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,7 +67,7 @@ static void	assign_ranks(t_stack *a)
 	free(arr);
 }
 
-void	radix_sort(t_stack *a, t_stack *b)
+void	complex_sort(t_stack *a, t_stack *b)
 {
 	int size, (bits), (i), (j);
 	if (!a || !b || !a->head || is_sorted(a))
