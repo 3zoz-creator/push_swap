@@ -6,11 +6,12 @@
 /*   By: abait-br <abait-br@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 20:53:38 by abait-br          #+#    #+#             */
-/*   Updated: 2026/11/18 17:21:14 by abait-br         ###   ########.fr       */
+/*   Updated: 2026/12/02 17:08:48 by abait-br         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
+#include "../push_swap.h"
 
 char	*ft_strjoin(char const *s1, char const *s2)
 {

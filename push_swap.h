@@ -6,7 +6,7 @@
 /*   By: abait-br <abait-br@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 16:12:46 by abait-br          #+#    #+#             */
-/*   Updated: 2026/12/01 21:12:00 by abait-br         ###   ########.fr       */
+/*   Updated: 2026/12/02 17:02:56 by abait-br         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,7 @@
 # include <stddef.h>
 # include <stdlib.h>
 # include <unistd.h>
+# include <stddef.h>
 
 # define OP_SA 0
 # define OP_SB 1
@@ -92,5 +93,9 @@ void				print_bench(t_stats *stats, double disorder,
 void				init_stack(t_stack *stack);
 double				compute_disorder(t_stack *a);
 char				*get_next_line(int fd);
+char				*trim_newline(char *line);
+int					read_instructions(t_stack *a, t_stack *b);
+void				execute_instruction(char *line, t_stack *a, t_stack *b);
+int					is_alike(char *line, const char *op);
 
 #endif

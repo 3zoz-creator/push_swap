@@ -6,11 +6,12 @@
 /*   By: abait-br <abait-br@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 20:53:34 by abait-br          #+#    #+#             */
-/*   Updated: 2026/11/12 20:53:35 by abait-br         ###   ########.fr       */
+/*   Updated: 2026/12/02 17:08:31 by abait-br         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
+#include "../push_swap.h"
 
 size_t	ft_strlen(const char *str)
 {
@@ -60,23 +61,6 @@ char	*read_to_scraps(int fd, char **scraps)
 		return (NULL);
 	}
 	return (*scraps);
-}
-
-void	*ft_memcpy(void *dest, const void *src, size_t n)
-{
-	unsigned char	*s;
-	unsigned char	*dst;
-	size_t			i;
-
-	s = (unsigned char *)src;
-	dst = (unsigned char *)dest;
-	i = 0;
-	while (i < n)
-	{
-		dst[i] = s[i];
-		i++;
-	}
-	return (dest);
 }
 
 void	*ft_memmove(void *dest, const void *src, size_t n)

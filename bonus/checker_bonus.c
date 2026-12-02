@@ -6,32 +6,17 @@
 /*   By: abait-br <abait-br@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 18:08:54 by abait-br          #+#    #+#             */
-/*   Updated: 2026/12/01 21:33:29 by abait-br         ###   ########.fr       */
+/*   Updated: 2026/12/02 16:56:55 by abait-br         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-static int	*read_instructions(t_stack *a, t_stack *b)
-{
-	char	*line;
-
-	line = get_next_line(0);
-	while (line != NULL)
-	{
-		//validate and excute line
-		free(line);
-		line = get_next_line(0);
-	}
-	return (1);
-}
 
 int	main(int argc, char **argv)
 {
 	t_stack	a;
 	t_stack	b;
 	t_stats	stats;
-	char	*line;
 
 	stats.silent = 1;
 	init_stacks(&a, &b, &stats);
@@ -44,7 +29,13 @@ int	main(int argc, char **argv)
 		write(2, "Error\n", 6);
 		return (1);
 	}
-	line = read_insrtuctions();
+	if (read_instructions(&a, &b) == 0)
+	{
+		write(2, "Error\n", 6);
+		free_stack(&a);
+		free_stack(&b);
+		return (1);
+	}
 	if (is_sorted(&a) && !b.head)
 		write(1, "OK\n", 3);
 	else

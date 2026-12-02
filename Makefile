@@ -1,9 +1,9 @@
-NAME = push_swap
+NAME = checker_bonus
 CC = cc
 CFLAGS = -Wall -Wextra -Werror -I.
 
 
-SRCS =  main.c operations/push.c stack_utils/stack_add.c \
+SRCS =  bonus/checker_bonus.c operations/push.c stack_utils/stack_add.c \
 	stack_utils/stacks_init.c stack_utils/stack_remove.c operations/swap.c \
 	parsing/ft_atoi.c operations/reverse_rotate.c operations/rotate.c \
 	stack_utils/stack_free.c parsing/parse_argc.c parsing/check_duplicates.c \
@@ -13,7 +13,8 @@ SRCS =  main.c operations/push.c stack_utils/stack_add.c \
 	benchmark/benchmark_utils/ft_putchar_fd.c \
 	benchmark/benchmark_utils/ft_putstr_fd.c \
 	benchmark/benchmark_utils/ft_putnbr_fd.c benchmark/print_bench.c \
-	sort_algorithms/disorder.c
+	sort_algorithms/disorder.c bonus/checker_utils.c bonus/execute_op.c\
+	get_next_line/get_next_line.c get_next_line/get_next_line_utils.c
 
 OBJS = $(SRCS:.c=.o)
 
@@ -34,4 +35,3 @@ fclean: clean
 re: fclean all
 
 .PHONY: all clean fclean re
-.SILENT:
