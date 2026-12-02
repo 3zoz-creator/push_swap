@@ -6,16 +6,17 @@
 /*   By: abait-br <abait-br@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 16:12:46 by abait-br          #+#    #+#             */
-/*   Updated: 2026/12/01 18:07:53 by abait-br         ###   ########.fr       */
+/*   Updated: 2026/12/01 21:12:00 by abait-br         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
+# include "get_next_line/get_next_line.h"
+# include <stddef.h>
 # include <stdlib.h>
 # include <unistd.h>
-# include <stddef.h>
 
 # define OP_SA 0
 # define OP_SB 1
@@ -86,8 +87,10 @@ void				ft_putchar_fd(char c, int fd);
 void				ft_putchar_fd(char c, int fd);
 void				ft_putstr_fd(const char *s, int fd);
 void				ft_putnbr_fd(int n, int fd);
-void				print_bench(t_stats *stats, double disorder, char *strategy);
+void				print_bench(t_stats *stats, double disorder,
+						char *strategy);
 void				init_stack(t_stack *stack);
 double				compute_disorder(t_stack *a);
+char				*get_next_line(int fd);
 
 #endif

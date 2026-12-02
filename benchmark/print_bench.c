@@ -6,7 +6,7 @@
 /*   By: abait-br <abait-br@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 10:51:49 by abait-br          #+#    #+#             */
-/*   Updated: 2026/11/28 14:24:20 by abait-br         ###   ########.fr       */
+/*   Updated: 2026/12/01 21:16:36 by abait-br         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,10 +14,9 @@
 
 static void	print_stats(t_stats *stats)
 {
-	static const char	*op_names[11] = {
-		"sa", "sb", "ss", "pa", "pb",
-		"ra", "rb", "rr", "rra", "rrb", "rrr"};
-	int	i;
+	static const char	*op_names[11] = {"sa", "sb", "ss", "pa", "pb", "ra",
+		"rb", "rr", "rra", "rrb", "rrr"};
+	int					i;
 
 	i = 0;
 	ft_putstr_fd("Total operations: ", 2);
@@ -35,7 +34,7 @@ static void	print_stats(t_stats *stats)
 
 static void	print_disorder(double disorder)
 {
-	int					percent;
+	int	percent;
 
 	percent = (int)(disorder * 10000 + 0.5);
 	ft_putstr_fd("Disorder: ", 2);

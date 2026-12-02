@@ -6,7 +6,7 @@
 /*   By: abait-br <abait-br@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 16:12:33 by abait-br          #+#    #+#             */
-/*   Updated: 2026/11/26 12:26:45 by abait-br         ###   ########.fr       */
+/*   Updated: 2026/12/01 20:29:55 by abait-br         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,6 @@ void	init_stack(t_stack *stack)
 	stack->head = NULL;
 	stack->tail = NULL;
 	stack->size = 0;
-	stack->stats = NULL;
 }
 
 void	init_stacks(t_stack *a, t_stack *b, t_stats *stats)

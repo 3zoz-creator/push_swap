@@ -6,18 +6,32 @@
 /*   By: abait-br <abait-br@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 18:08:54 by abait-br          #+#    #+#             */
-/*   Updated: 2026/12/01 18:34:26 by abait-br         ###   ########.fr       */
+/*   Updated: 2026/12/01 21:33:29 by abait-br         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+static int	*read_instructions(t_stack *a, t_stack *b)
+{
+	char	*line;
+
+	line = get_next_line(0);
+	while (line != NULL)
+	{
+		//validate and excute line
+		free(line);
+		line = get_next_line(0);
+	}
+	return (1);
+}
 
 int	main(int argc, char **argv)
 {
 	t_stack	a;
 	t_stack	b;
 	t_stats	stats;
-	double	disorder;
+	char	*line;
 
 	stats.silent = 1;
 	init_stacks(&a, &b, &stats);
@@ -30,9 +44,11 @@ int	main(int argc, char **argv)
 		write(2, "Error\n", 6);
 		return (1);
 	}
-	//disorder = compute_disorder(&a);
-	simple_sort(&a, &b);
-	//print_bench(&stats, disorder, "simple");
+	line = read_insrtuctions();
+	if (is_sorted(&a) && !b.head)
+		write(1, "OK\n", 3);
+	else
+		write(1, "KO\n", 3);
 	free_stack(&a);
 	free_stack(&b);
 	return (0);
