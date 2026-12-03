@@ -6,7 +6,7 @@
 /*   By: abait-br <abait-br@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 22:51:16 by abait-br          #+#    #+#             */
-/*   Updated: 2026/12/03 18:17:11 by abait-br         ###   ########.fr       */
+/*   Updated: 2026/12/03 18:48:26 by abait-br         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,7 @@ static void	move_min_to_top(t_stack *a)
 	}
 }
 
-static void	sort_three(t_stack *a)
+void	sort_three(t_stack *a)
 {
 	int	x, (y), (z);
 
@@ -85,7 +85,7 @@ static void	sort_three(t_stack *a)
 	}
 }
 
-static void	sort_five(t_stack *a, t_stack *b)
+void	sort_five(t_stack *a, t_stack *b)
 {
 	move_min_to_top(a);
 	pb(a, b);
