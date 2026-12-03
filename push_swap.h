@@ -6,7 +6,7 @@
 /*   By: abait-br <abait-br@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 16:12:46 by abait-br          #+#    #+#             */
-/*   Updated: 2026/12/02 17:02:56 by abait-br         ###   ########.fr       */
+/*   Updated: 2026/12/03 17:44:27 by abait-br         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,5 +97,7 @@ char				*trim_newline(char *line);
 int					read_instructions(t_stack *a, t_stack *b);
 void				execute_instruction(char *line, t_stack *a, t_stack *b);
 int					is_alike(char *line, const char *op);
+void				assign_ranks(t_stack *a);
+int					*copy_and_sort(t_stack *a);
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: abait-br <abait-br@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 15:11:53 by abait-br          #+#    #+#             */
-/*   Updated: 2026/11/28 16:41:13 by abait-br         ###   ########.fr       */
+/*   Updated: 2026/12/03 17:44:08 by abait-br         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ static int	count_bits(int size)
 	return (bits);
 }
 
-static int	*copy_and_sort(t_stack *a)
+int	*copy_and_sort(t_stack *a)
 {
 	t_node	*node;
 	int		i;
@@ -48,7 +48,7 @@ static int	*copy_and_sort(t_stack *a)
 	return (arr);
 }
 
-static void	assign_ranks(t_stack *a)
+void	assign_ranks(t_stack *a)
 {
 	t_node	*node;
 	int		*arr;

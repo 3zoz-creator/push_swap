@@ -1,37 +1,53 @@
-NAME = checker_bonus
+NAME = push_swap
+BONUS_NAME = checker
 CC = cc
 CFLAGS = -Wall -Wextra -Werror -I.
 
-
-SRCS =  bonus/checker_bonus.c operations/push.c stack_utils/stack_add.c \
-	stack_utils/stacks_init.c stack_utils/stack_remove.c operations/swap.c \
-	parsing/ft_atoi.c operations/reverse_rotate.c operations/rotate.c \
-	stack_utils/stack_free.c parsing/parse_argc.c parsing/check_duplicates.c \
-	parsing/validate.c parsing/parse_argc_utils.c stack_utils/is_sorted.c \
-	sort_algorithms/simple.c sort_algorithms/complex_utils.c \
-	sort_algorithms/complex.c operations/count_op.c \
+COMMON_SRCS = operations/push.c operations/swap.c operations/rotate.c \
+	operations/reverse_rotate.c operations/count_op.c \
+	stack_utils/stack_add.c stack_utils/stack_remove.c \
+	stack_utils/stack_free.c stack_utils/stacks_init.c \
+	stack_utils/is_sorted.c \
+	parsing/ft_atoi.c parsing/parse_argc.c \
+	parsing/parse_argc_utils.c parsing/check_duplicates.c \
+	parsing/validate.c \
+	sort_algorithms/simple.c sort_algorithms/complex.c \
+	sort_algorithms/complex_utils.c sort_algorithms/disorder.c \
+	benchmark/print_bench.c \
 	benchmark/benchmark_utils/ft_putchar_fd.c \
 	benchmark/benchmark_utils/ft_putstr_fd.c \
-	benchmark/benchmark_utils/ft_putnbr_fd.c benchmark/print_bench.c \
-	sort_algorithms/disorder.c bonus/checker_utils.c bonus/execute_op.c\
+	benchmark/benchmark_utils/ft_putnbr_fd.c
+
+MAIN_SRCS = main.c
+
+BONUS_SRCS = bonus/checker_bonus.c bonus/checker_utils.c bonus/execute_op.c \
 	get_next_line/get_next_line.c get_next_line/get_next_line_utils.c
 
-OBJS = $(SRCS:.c=.o)
+COMMON_OBJS = $(COMMON_SRCS:.c=.o)
+MAIN_OBJS = $(MAIN_SRCS:.c=.o)
+BONUS_OBJS = $(BONUS_SRCS:.c=.o)
 
-all : $(NAME)
+HEADERS	= push_swap.h get_next_line/get_next_line.h
 
-$(NAME): $(OBJS)
-	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
+all: $(NAME)
 
-%.o: %.c push_swap.h
+$(NAME): $(COMMON_OBJS) $(MAIN_OBJS)
+	$(CC) $(CFLAGS) $(COMMON_OBJS) $(MAIN_OBJS) -o $@
+
+bonus: $(BONUS_NAME)
+
+$(BONUS_NAME): $(COMMON_OBJS) $(BONUS_OBJS)
+	$(CC) $(CFLAGS) $(COMMON_OBJS) $(BONUS_OBJS) -o $@
+
+%.o: %.c $(HEADERS)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	rm -f $(OBJS)
+	rm -f $(COMMON_OBJS) $(MAIN_OBJS) $(BONUS_OBJS)
 
 fclean: clean
-	rm -f $(NAME)
+	rm -f $(NAME) $(BONUS_NAME)
 
 re: fclean all
 
-.PHONY: all clean fclean re
+.PHONY: all bonus clean fclean re
