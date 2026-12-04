@@ -6,7 +6,7 @@
 /*   By: abait-br <abait-br@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 20:54:06 by abait-br          #+#    #+#             */
-/*   Updated: 2026/11/12 20:57:25 by abait-br         ###   ########.fr       */
+/*   Updated: 2026/12/04 16:18:09 by abait-br         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
 # include <stdlib.h>
 # include <unistd.h>
 
-char	*get_next_line(int fd);
+char	*get_next_line(int fd, char **scraps);
 size_t	ft_strlen(const char *str);
 ssize_t	read_and_join(int fd, char *buffer, char **scraps);
 char	*read_to_scraps(int fd, char **scraps);

@@ -6,7 +6,7 @@
 /*   By: abait-br <abait-br@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 20:53:38 by abait-br          #+#    #+#             */
-/*   Updated: 2026/12/02 17:08:48 by abait-br         ###   ########.fr       */
+/*   Updated: 2026/12/04 16:17:49 by abait-br         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,25 +81,24 @@ char	*extract_line(char **scraps)
 	return (line);
 }
 
-char	*get_next_line(int fd)
+char	*get_next_line(int fd, char	**scraps)
 {
-	static char	*scraps;
 	char		*line;
 
-	if (fd < 0 || BUFFER_SIZE <= 0)
+	if (fd < 0 || BUFFER_SIZE <= 0 || !scraps)
 		return (NULL);
-	scraps = read_to_scraps(fd, &scraps);
-	if (!scraps || !(*scraps))
+	*scraps = read_to_scraps(fd, scraps);
+	if (!*scraps || !(**scraps))
 	{
-		free(scraps);
-		scraps = NULL;
+		free(*scraps);
+		*scraps = NULL;
 		return (NULL);
 	}
-	if (new_line(scraps) == -1)
+	if (new_line(*scraps) == -1)
 	{
-		line = scraps;
-		scraps = NULL;
+		line = *scraps;
+		*scraps = NULL;
 		return (line);
 	}
-	return (extract_line(&scraps));
+	return (extract_line(scraps));
 }

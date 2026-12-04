@@ -6,7 +6,7 @@
 /*   By: abait-br <abait-br@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 16:12:46 by abait-br          #+#    #+#             */
-/*   Updated: 2026/12/03 18:49:01 by abait-br         ###   ########.fr       */
+/*   Updated: 2026/12/04 16:19:58 by abait-br         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,7 +92,7 @@ void				print_bench(t_stats *stats, double disorder,
 						char *strategy);
 void				init_stack(t_stack *stack);
 double				compute_disorder(t_stack *a);
-char				*get_next_line(int fd);
+char				*get_next_line(int fd, char **scraps);
 char				*trim_newline(char *line);
 int					read_instructions(t_stack *a, t_stack *b);
 void				execute_instruction(char *line, t_stack *a, t_stack *b);

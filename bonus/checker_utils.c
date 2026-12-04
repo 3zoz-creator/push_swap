@@ -6,7 +6,7 @@
 /*   By: abait-br <abait-br@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 16:03:01 by abait-br          #+#    #+#             */
-/*   Updated: 2026/12/02 17:33:54 by abait-br         ###   ########.fr       */
+/*   Updated: 2026/12/04 16:21:39 by abait-br         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,18 +64,22 @@ static int	check_op_name(char *line)
 int	read_instructions(t_stack *a, t_stack *b)
 {
 	char	*line;
+	char	*scraps;
 
-	line = get_next_line(0);
+	scraps = NULL;
+	line = get_next_line(0, &scraps);
 	while (line != NULL)
 	{
 		if (check_op_name(trim_newline(line)) == 1)
 		{
 			free(line);
+			free(scraps);
 			return (0);
 		}
 		execute_instruction(trim_newline(line), a, b);
 		free(line);
-		line = get_next_line(0);
+		line = get_next_line(0, &scraps);
 	}
+	free(scraps);
 	return (1);
 }
