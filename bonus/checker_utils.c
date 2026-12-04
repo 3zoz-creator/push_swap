@@ -6,7 +6,7 @@
 /*   By: abait-br <abait-br@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 16:03:01 by abait-br          #+#    #+#             */
-/*   Updated: 2026/12/02 17:01:41 by abait-br         ###   ########.fr       */
+/*   Updated: 2026/12/02 17:33:54 by abait-br         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,7 @@ static int	check_op_name(char *line)
 {
 	static const char	*op_names[11] = {"sa", "sb", "ss", "pa", "pb", "ra",
 		"rb", "rr", "rra", "rrb", "rrr"};
-	int		j;
+	int					j;
 
 	j = 0;
 	while (j < 11)

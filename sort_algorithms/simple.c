@@ -6,7 +6,7 @@
 /*   By: abait-br <abait-br@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 22:51:16 by abait-br          #+#    #+#             */
-/*   Updated: 2026/12/03 18:48:26 by abait-br         ###   ########.fr       */
+/*   Updated: 2026/12/03 18:55:39 by abait-br         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,13 +60,11 @@ static void	move_min_to_top(t_stack *a)
 
 void	sort_three(t_stack *a)
 {
-	int	x, (y), (z);
-
+	int x, (y), (z);
 	assign_ranks(a);
 	x = a->head->rank;
 	y = a->head->next->rank;
 	z = a->head->next->next->rank;
-
 	if (x == 0 && y == 2 && z == 1)
 	{
 		rra(a);
@@ -80,8 +78,8 @@ void	sort_three(t_stack *a)
 		ra(a);
 	else if (x == 2 && y == 1 && z == 0)
 	{
-    	ra(a);
-    	sa(a);
+		ra(a);
+		sa(a);
 	}
 }
 

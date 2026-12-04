@@ -6,7 +6,7 @@
 /*   By: abait-br <abait-br@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 18:08:54 by abait-br          #+#    #+#             */
-/*   Updated: 2026/12/02 16:56:55 by abait-br         ###   ########.fr       */
+/*   Updated: 2026/12/02 17:33:19 by abait-br         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,18 +22,11 @@ int	main(int argc, char **argv)
 	init_stacks(&a, &b, &stats);
 	if (argc < 2)
 		return (0);
-	if (parse_args(&a, argc, argv) == 0)
+	if (parse_args(&a, argc, argv) == 0 || read_instructions(&a, &b) == 0)
 	{
 		free_stack(&a);
 		free_stack(&b);
 		write(2, "Error\n", 6);
-		return (1);
-	}
-	if (read_instructions(&a, &b) == 0)
-	{
-		write(2, "Error\n", 6);
-		free_stack(&a);
-		free_stack(&b);
 		return (1);
 	}
 	if (is_sorted(&a) && !b.head)
